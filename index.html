@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Maggie's Moving Schedule</title>
+    <meta name="description" content="A cute RSVP schedule for helping Maggie move from June 20 to June 22.">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">June 20-22, 11 AM-6 PM</p>
+          <h1 id="page-title">Maggie's Moving Schedule</h1>
+          <p class="lede">
+            Hello lovely people, thank you for agreeing to help Maggie move.
+            In return you get good company, pastries, and maybe a few things
+            Maggie cannot bring with her.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#rsvp">RSVP for a day</a>
+            <a class="secondary-link" href="#schedule">See company</a>
+          </div>
+        </div>
+
+        <div class="moving-scene" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="window">
+            <span></span>
+            <span></span>
+          </div>
+          <div class="plant">
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+          <div class="box box-a">
+            <span>Kitchen</span>
+          </div>
+          <div class="box box-b">
+            <span>Books</span>
+          </div>
+          <div class="box box-c">
+            <span>Soft things</span>
+          </div>
+          <div class="tape-roll"></div>
+          <div class="pastry-plate">
+            <b></b>
+            <b></b>
+            <b></b>
+          </div>
+          <div class="sparkle sparkle-one"></div>
+          <div class="sparkle sparkle-two"></div>
+          <div class="sparkle sparkle-three"></div>
+        </div>
+      </section>
+
+      <section class="note-band" aria-label="Moving note">
+        <p>Pastry is provided. If you want company, check who has RSVP'd for the same day.</p>
+        <p>Questions are very welcome, just let Maggie know.</p>
+      </section>
+
+      <section class="layout-grid">
+        <form class="rsvp-panel" id="rsvp" aria-labelledby="rsvp-title">
+          <div>
+            <p class="eyebrow">Add your time</p>
+            <h2 id="rsvp-title">When can you come?</h2>
+          </div>
+
+          <label>
+            <span>Your name</span>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Lovely helper" required>
+          </label>
+
+          <label>
+            <span>Day</span>
+            <select id="day" name="day" required></select>
+          </label>
+
+          <label>
+            <span>Arrive</span>
+            <select id="start" name="start" required></select>
+          </label>
+
+          <label>
+            <span>Sweet little note</span>
+            <input id="note" name="note" type="text" placeholder="Snack request, item interest...">
+          </label>
+
+          <button class="submit-button" type="submit">
+            <span class="button-icon" aria-hidden="true">+</span>
+            Save RSVP
+          </button>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <section class="schedule-section" id="schedule" aria-labelledby="schedule-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Friend schedule</p>
+              <h2 id="schedule-title">Who is coming?</h2>
+            </div>
+            <button class="quiet-button" type="button" id="clear-all">Clear RSVPs</button>
+          </div>
+          <div class="day-list" id="day-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
