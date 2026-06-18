@@ -22,40 +22,18 @@ const timeOptions = [
   "6:00 PM"
 ];
 
-const storageKey = "maggie-moving-rsvps-v1";
+const supabaseUrl = "https://zcrfqdpqucglevjgogsg.supabase.co";
+const supabaseKey = "sb_publishable_a7h25CdYuXPdopgHCJDf1A_UL4Q8i_K";
+const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
 const form = document.querySelector("#rsvp");
 const daySelect = document.querySelector("#day");
 const startSelect = document.querySelector("#start");
 const dayList = document.querySelector("#day-list");
 const message = document.querySelector("#form-message");
-const clearAll = document.querySelector("#clear-all");
+const refreshButton = document.querySelector("#refresh-rsvps");
+const submitButton = form.querySelector(".submit-button");
 
-let rsvps = readRsvps();
-
-function readRsvps() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
-    return Array.isArray(saved) ? saved : [];
-  } catch {
-    return [];
-  }
-}
-
-function saveRsvps() {
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(rsvps));
-  } catch {
-    showMessage("This browser could not save locally.");
-  }
-}
-
-function createId() {
-  if (crypto?.randomUUID) {
-    return crypto.randomUUID();
-  }
-
-  return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
-}
+let rsvps = [];
 
 function fillSelect(select, options) {
   select.innerHTML = options
@@ -129,7 +107,6 @@ function renderRsvp(rsvp) {
         <strong>${escapeHtml(rsvp.name)}</strong>
         <span>Arriving at ${rsvp.start}${note}</span>
       </div>
-      <button class="remove-button" type="button" aria-label="Remove ${escapeHtml(rsvp.name)}" data-id="${rsvp.id}">×</button>
     </div>
   `;
 }
@@ -143,7 +120,30 @@ function showMessage(text) {
   }, 3200);
 }
 
-form.addEventListener("submit", (event) => {
+async function loadRsvps() {
+  dayList.innerHTML = `<p class="schedule-status">Loading everyone's plans...</p>`;
+  refreshButton.disabled = true;
+
+  const { data, error } = await supabaseClient
+    .from("rsvps")
+    .select("id, name, day, start_time, note, created_at")
+    .order("created_at", { ascending: true });
+
+  refreshButton.disabled = false;
+
+  if (error) {
+    dayList.innerHTML = `<p class="schedule-status error">The schedule could not load. Please refresh and try again.</p>`;
+    return;
+  }
+
+  rsvps = data.map((rsvp) => ({
+    ...rsvp,
+    start: rsvp.start_time
+  }));
+  renderSchedule();
+}
+
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const formData = new FormData(form);
@@ -157,40 +157,31 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  rsvps.push({
-    id: createId(),
+  submitButton.disabled = true;
+  submitButton.textContent = "Saving...";
+
+  const { error } = await supabaseClient.from("rsvps").insert({
     name,
     day,
-    start,
+    start_time: start,
     note
   });
 
-  saveRsvps();
-  renderSchedule();
-  form.reset();
-  startSelect.value = "11:00 AM";
-  showMessage("Saved. Pastry destiny updated.");
-});
+  submitButton.disabled = false;
+  submitButton.innerHTML = `<span class="button-icon" aria-hidden="true">+</span> Save RSVP`;
 
-dayList.addEventListener("click", (event) => {
-  const button = event.target.closest(".remove-button");
-
-  if (!button) {
+  if (error) {
+    showMessage("Could not save. Please try again.");
     return;
   }
 
-  rsvps = rsvps.filter((rsvp) => rsvp.id !== button.dataset.id);
-  saveRsvps();
-  renderSchedule();
-  showMessage("Removed.");
+  form.reset();
+  startSelect.value = "11:00 AM";
+  showMessage("Saved. Pastry destiny updated.");
+  await loadRsvps();
 });
 
-clearAll.addEventListener("click", () => {
-  rsvps = [];
-  saveRsvps();
-  renderSchedule();
-  showMessage("All RSVPs cleared.");
-});
+refreshButton.addEventListener("click", loadRsvps);
 
 setupForm();
-renderSchedule();
+loadRsvps();

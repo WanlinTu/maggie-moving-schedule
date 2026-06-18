@@ -134,6 +134,12 @@ h2 {
   background: var(--coral-dark);
 }
 
+.submit-button:disabled,
+.quiet-button:disabled {
+  cursor: wait;
+  opacity: 0.64;
+}
+
 .secondary-link,
 .quiet-button {
   background: #ffffff;
@@ -144,6 +150,19 @@ h2 {
 .secondary-link:hover,
 .quiet-button:hover {
   border-color: rgba(47, 42, 37, 0.32);
+}
+
+.schedule-status {
+  margin: 0;
+  padding: 24px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.schedule-status.error {
+  color: var(--coral-dark);
 }
 
 .moving-scene {
@@ -537,10 +556,6 @@ select:focus {
 }
 
 .rsvp-item {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 12px;
-  align-items: center;
   min-width: 0;
   padding: 12px 14px;
   border-radius: 8px;
@@ -563,23 +578,6 @@ select:focus {
   color: var(--muted);
   font-size: 0.91rem;
   line-height: 1.35;
-}
-
-.remove-button {
-  width: 34px;
-  height: 34px;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(241, 111, 92, 0.12);
-  color: var(--coral-dark);
-  cursor: pointer;
-  font-size: 1.2rem;
-  font-weight: 900;
-  line-height: 1;
-}
-
-.remove-button:hover {
-  background: rgba(241, 111, 92, 0.2);
 }
 
 @media (max-width: 900px) {
